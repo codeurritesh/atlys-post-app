@@ -2,18 +2,19 @@ import React, {
   createContext,
   useContext,
   useState,
+  useEffect,
   type ReactNode,
 } from "react";
 import { useCredentials } from "../CredentialsContext";
 
 type User = {
-  email: string;
+  userName: string;
 };
 
 type AuthContextType = {
   user: User | null;
   isAuthenticated: boolean;
-  login: (email: string, password: string) => boolean;
+  login: (userName: string, password: string) => boolean;
   logout: () => void;
 };
 
@@ -23,19 +24,34 @@ type AuthProviderProps = {
   children: ReactNode;
 };
 
+const STORAGE_KEY = "auth_user";
+
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const { validateUser } = useCredentials();
   const [user, setUser] = useState<User | null>(null);
 
-  const login = (email: string, password: string): boolean => {
-    const isValid = validateUser(email, password);
-    if (isValid) {
-      setUser({ email });
+  useEffect(() => {
+    const storedUser = sessionStorage.getItem(STORAGE_KEY);
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
     }
+  }, []);
+
+  const login = (userName: string, password: string): boolean => {
+    const isValid = validateUser(userName, password);
+
+    if (isValid) {
+      const userData = { userName };
+      setUser(userData);
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+    }
+
     return isValid;
   };
 
   const logout = () => {
+    alert("Logged Out Successfully");
+    sessionStorage.removeItem(STORAGE_KEY);
     setUser(null);
   };
 

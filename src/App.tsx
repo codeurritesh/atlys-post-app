@@ -1,7 +1,11 @@
 import AppRouter from "./router";
+import { Header } from "./components/entities";
 
 function App() {
-  return <AppRouter />;
+  return <>
+    <Header />
+    <AppRouter />
+  </>
 }
 
 export default App;

@@ -1,0 +1,15 @@
+.wrapper{
+    padding: 0px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+}
+.itemWrapper{
+    display: flex;
+    gap: 4px;
+    font-weight: 600;
+    align-items: center;
+    color: var(--color-text-dark);
+    cursor: pointer;
+}

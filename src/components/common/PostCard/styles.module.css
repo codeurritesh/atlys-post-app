@@ -1,0 +1,48 @@
+.wrapper {
+  max-width: 520px;
+  background-color: var(--color-secondary);
+  padding: 8px;
+  border-radius: 24px;
+}
+.innerWrapper {
+  border-radius: 14px;
+  background-color: var(--color-background-light);
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.innerWrapper p{
+    font-size: 13px;
+}
+.iconsWrapper{
+  display: flex;
+  gap: 16px;
+  padding: 16px 8px 8px;
+}
+.topSection{
+  display: flex;
+  gap: 8px;
+}
+.authorCard{
+  display: flex;
+  flex-direction: column;
+}
+.authorCard p{
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+.profileIcon{
+  width: 20px;
+  height: 20px;
+  padding: 8px;
+  background-color: var(--color-secondary);
+  border-radius: 4px;
+}
+.icons{
+  cursor: pointer;
+}
+.icons:hover{
+  opacity: 0.5
+}
